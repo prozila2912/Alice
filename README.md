@@ -21,6 +21,14 @@ A voice assistant for Windows. Say **"Hey Alice"**, ask something, and she answe
 
 She can't delete files, change passwords, buy things or run commands.
 
+## Her settings
+
+Pick her voice, speed and personality, and connect your own keys. Everything is on one page in the dashboard, and changes save by themselves.
+
+![Voice settings](docs/settings-voice.png)
+
+![Where you add your Claude key](docs/settings-claude.png)
+
 ## What you need
 
 - Windows 10 or 11 with English speech recognition, and a microphone
