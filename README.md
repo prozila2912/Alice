@@ -4,6 +4,8 @@
 
 A voice assistant for Windows. Say **"Hey Alice"**, ask something, and she answers out loud from the corner of your screen. She thinks with Claude, using **your own API key**.
 
+**Website:** [prozila2912.github.io/Alice](https://prozila2912.github.io/Alice/), with the story of how and why she was made.
+
 ![The dashboard](docs/dashboard.png)
 
 > This is a hobby project. It is not made, checked or supported by Anthropic, ElevenLabs, Discord or Microsoft.
