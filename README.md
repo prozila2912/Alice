@@ -115,7 +115,7 @@ Choose **Uninstall Alice** in the Start menu. Then delete your key on the Claude
 
 ## Questions or problems
 
-Open an [issue](../../issues), or write to ask.alice.app.help@gmail.com. Never send your keys.
+Open an [issue](../../issues), write to ask.alice.app.help@gmail.com, or message **askaliceai** on Discord. Never send your keys.
 
 ## For developers
 
