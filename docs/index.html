@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice, a voice assistant for Windows</title>
+<meta name="description" content="Say Hey Alice and she answers from the corner of your screen. A free hobby project, made out of boredom.">
+<meta name="theme-color" content="#120405">
+<meta property="og:title" content="Alice, a voice assistant for Windows">
+<meta property="og:description" content="Say Hey Alice and she answers from the corner of your screen. Made out of boredom.">
+<meta property="og:image" content="https://prozila2912.github.io/Alice/dashboard.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231a0506'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23d92b2b' stroke-width='4' stroke-dasharray='30 8'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%238a1515'/%3E%3Cpath d='M24 42 32 21l8 21M27 35h10' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#120405;--panel:#260a0c;--line:#6b1c1e;--red:#d92b2b;--glow:#ff8a7a;--text:#f9eeec;--soft:#d9b5b0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+a{color:var(--glow);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:6px}
+h1,h2{font-weight:300;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.25rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.01em}
+h3{font-size:1.125rem;font-weight:600;margin:0 0 .25rem}
+p{margin:0;max-width:62ch}
+.soft{color:var(--soft)}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+header b{font-weight:300;letter-spacing:.35em;font-size:1.125rem}
+nav{display:flex;gap:1.5rem}
+nav a{color:var(--soft);text-decoration:none;padding:.5rem 0}
+nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center;padding:2.5rem 0 5rem}
+.hero p{margin:1.25rem 0 2rem;font-size:1.2rem;color:var(--soft)}
+.buttons{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--glow)}
+.btn.main{background:#b81f1f;border-color:#e24a43}
+.btn.main:hover{background:#cc2727}
+.core{width:min(100%,440px);margin-inline:auto;display:block;overflow:visible}
+.core g{transform-origin:200px 200px}
+.spin{animation:spin 48s linear infinite}
+.back{animation:spin 32s linear infinite reverse}
+.beat{animation:beat 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.045)}}
+section{padding:4.5rem 0;border-top:1px solid #351012}
+.why{background:#7d1416;border:0}
+.why h2{font-size:clamp(2.6rem,8vw,5.5rem);margin-bottom:1.25rem}
+.why p{font-size:1.25rem;color:#ffe9e5}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;margin:2rem 0 0;padding:0;list-style:none}
+.say li{padding:1.1rem 0;border-bottom:1px solid #451416}
+.say q{display:block;font-size:1.25rem;font-weight:300}
+.say span{color:var(--soft);font-size:1rem}
+.note{margin-top:2rem}
+figure{margin:0}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--soft);font-size:1rem;margin-top:.75rem}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.made{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem}
+.made>div>.soft{margin-top:1rem}
+.days{margin:0;padding:0;list-style:none}
+.days li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:0 0 2rem}
+.days li:last-child{padding:0}
+.days time{color:var(--glow);font-weight:600}
+.get h2{margin-bottom:1rem}
+.get .buttons{margin-top:1.75rem}
+footer{border-top:1px solid #351012;padding:2rem 0 3rem;color:var(--soft);font-size:1rem}
+footer p+p{margin-top:.5rem}
+@media(max-width:760px){
+.hero,.made,.say,.shots{grid-template-columns:1fr}
+.hero{padding:1rem 0 3.5rem}
+.core{width:min(82%,320px)}
+section{padding:3.25rem 0}
+.made{gap:2rem}
+nav{gap:1.1rem}
+header b{letter-spacing:.22em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.back,.beat{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<b>ALICE</b>
+<nav aria-label="Page"><a href="#why">Why</a><a href="#made">How</a><a href="https://github.com/prozila2912/Alice">GitHub</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<h1>Say &ldquo;Hey&nbsp;Alice&rdquo; and your PC answers.</h1>
+<p>Alice is a voice assistant for Windows. She sits in the corner of your screen, talks back, opens your apps and runs your music.</p>
+<div class="buttons">
+<a class="btn main" href="https://github.com/prozila2912/Alice/releases">Download Alice</a>
+<a class="btn" href="https://github.com/prozila2912/Alice">See the code on GitHub</a>
+</div>
+</div>
+<svg class="core" viewBox="0 0 400 400" role="img" aria-label="Alice's red ring logo">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#b01c1c"/><stop offset="1" stop-color="#4a0b0d"/></radialGradient></defs>
+<g class="spin"><circle cx="200" cy="200" r="190" fill="none" stroke="#8a2422" stroke-width="7" stroke-dasharray="2 9.94"/></g>
+<g class="back"><circle cx="200" cy="200" r="168" fill="none" stroke="#ff6b5e" stroke-width="5" stroke-dasharray="190 74 120 40 260 371.6"/></g>
+<g class="spin"><circle cx="200" cy="200" r="145" fill="none" stroke="#d92b2b" stroke-width="20" stroke-dasharray="120 26 70 26 180 26 90 373"/></g>
+<g class="beat"><circle cx="200" cy="200" r="116" fill="url(#g)" stroke="#ffc4bb" stroke-width="4"/></g>
+<text x="205" y="214" text-anchor="middle" fill="#fff" font-size="42" font-weight="300" letter-spacing="10" font-family="Segoe UI,system-ui,sans-serif">ALICE</text>
+</svg>
+</div>
+</main>
+</div>
+
+<section class="why" id="why"><div class="wrap">
+<h2>Why? Why not.</h2>
+<p>Alice was made out of boredom. That&rsquo;s the whole reason. It was the quiet week after Christmas, and a PC that talks back sounded like fun.</p>
+</div></section>
+
+<section id="does"><div class="wrap">
+<h2>Things you can say to her</h2>
+<ul class="say">
+<li><q>Open Spotify and turn it down a bit.</q><span>Apps, music and volume, more than one at a time</span></li>
+<li><q>Put Discord on my second monitor.</q><span>She moves windows and keeps them on top</span></li>
+<li><q>What&rsquo;s the weather tomorrow?</q><span>She looks things up on the web</span></li>
+<li><q>Switch to my headphones.</q><span>Changes where your sound comes out</span></li>
+<li><q>Search YouTube for Iron Man.</q><span>Opens sites and searches for you</span></li>
+<li><q>Alice.</q><span>Say her name while she&rsquo;s talking and she stops</span></li>
+</ul>
+<p class="note soft">She can&rsquo;t delete files, change passwords, buy things or run commands. She can type a Discord message for you, but you press send.</p>
+</div></section>
+
+<section id="looks"><div class="wrap">
+<figure><img src="dashboard.png" width="1064" height="661" alt="The Alice dashboard: a red ring in the middle, PC status on the left and music on the right"><figcaption>The dashboard. Press F11 and it fills the screen.</figcaption></figure>
+<div class="shots">
+<figure><img src="settings-voice.png" width="1064" height="661" loading="lazy" alt="Voice settings with voice, speed, pitch and personality"><figcaption>Pick her voice and personality.</figcaption></figure>
+<figure><img src="settings-claude.png" width="1064" height="661" loading="lazy" alt="Claude settings with an empty box for your own key"><figcaption>Add your own Claude key.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="made"><div class="wrap made">
+<div>
+<h2>How she was made</h2>
+<p class="soft">By talking. PZ came up with the ideas, tried everything out and said what was broken. Claude, the AI from Anthropic, wrote the code.</p>
+<p class="soft">She listens with Windows or ElevenLabs, thinks with Claude and speaks with a voice you choose. The PC side is PowerShell, and the phone app is Java.</p>
+</div>
+<ol class="days">
+<li><time datetime="2026-12-28">28 Dec</time><div><h3>A circle in the corner</h3><p class="soft">She started as a small pop-up called &ldquo;Hey Claude&rdquo; that pulsed when it talked.</p></div></li>
+<li><time datetime="2026-12-29">29 Dec</time><div><h3>She becomes Alice</h3><p class="soft">Blue turned to red. She got her name, a dashboard, better hearing and an Android app.</p></div></li>
+<li><time datetime="2026-12-30">30 Dec</time><div><h3>Out in the open</h3><p class="soft">A new settings page, an installer, and version 1.0 on GitHub for anyone to use.</p></div></li>
+</ol>
+</div></section>
+
+<section class="get" id="get"><div class="wrap">
+<h2>Try her yourself</h2>
+<p>Alice is free and the code is open. You need Windows 10 or 11, a microphone and your own Claude API key, which you pay Anthropic for as you use it. The GitHub page takes you through it step by step.</p>
+<p class="soft" style="margin-top:1rem">This is an early version that hasn&rsquo;t been tried on many PCs yet, so expect a few rough edges.</p>
+<div class="buttons">
+<a class="btn main" href="https://github.com/prozila2912/Alice/releases">Download Alice</a>
+<a class="btn" href="https://github.com/prozila2912/Alice#readme">Read the setup guide</a>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Made by PZ, with Claude. Questions? <a href="mailto:ask.alice.app.help@gmail.com">ask.alice.app.help@gmail.com</a></p>
+<p>A hobby project, not made or supported by Anthropic, ElevenLabs, Discord or Microsoft.</p>
+</div></footer>
+</body>
+</html>
