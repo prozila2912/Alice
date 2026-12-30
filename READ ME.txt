@@ -6,8 +6,8 @@ To start her: open Alice in the Start menu, then say "Hey Alice".
 Settings and chats: open Alice Dashboard in the Start menu.
 To remove her: open Uninstall Alice in the Start menu.
 
-You need your own Claude API key. For nicer voices you can add your own ElevenLabs API key
-in the dashboard, under Settings, Online voices.
+You need your own API key for Claude, Gemini or GPT. For nicer voices you can add your own ElevenLabs API key
+in the dashboard, under Settings, API keys.
 
 After installing, this is what the folders hold:
 
@@ -22,7 +22,7 @@ Phone app
     Alice.apk is the app for an Android phone. The other files are the PC's side of the Wi-Fi link.
 
 Keys - private
-    Your Claude and ElevenLabs keys and your phone code, encrypted. Never send these to anybody.
+    Your keys and your phone code, encrypted. Never send these to anybody.
 
 Program, Pictures, Working files
     Alice herself. Nothing to change here.

@@ -13,14 +13,14 @@ if (-not (Test-Path -LiteralPath "$folder\Program\Alice.ps1") -or -not (Test-Pat
     [void][System.Windows.Forms.MessageBox]::Show('Alice is not installed in the folder this file is in. Use Uninstall Alice in the Start menu.', 'Uninstall Alice'); return
 }
 if (-not $quiet) {
-    $text = "This removes Alice, her settings, saved chats and saved keys from:`n$folder`n`nIt cannot be undone. The app on your phone stays until you uninstall it there. Your keys also stay valid on the Claude and ElevenLabs websites until you delete them there.`n`nRemove Alice now?"
+    $text = "This removes Alice, her settings, saved chats and saved keys from:`n$folder`n`nIt cannot be undone. The app on your phone stays until you uninstall it there. Your keys also stay valid on the websites you got them from until you delete them there.`n`nRemove Alice now?"
     if ([System.Windows.Forms.MessageBox]::Show($text, 'Uninstall Alice', 'OKCancel', 'Warning') -ne 'OK') { return }
 }
 function Invoke-Step([string]$name, [scriptblock]$action) { Write-Host $name; try { & $action } catch { [void]$problems.Add("$name - $($_.Exception.Message)") } }
 
 # Only Alice's own programs, found by the folder they run from.
 Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='node.exe'" | Where-Object {
-    ($_.Name -eq 'powershell.exe' -and $_.CommandLine -and ($_.CommandLine.Contains("$folder\Program\Alice") -or $_.CommandLine.Contains("$folder\Program\Ask-Claude.ps1"))) -or ($_.Name -eq 'node.exe' -and $_.ExecutablePath -eq "$folder\Phone app\node.exe")
+    ($_.Name -eq 'powershell.exe' -and $_.CommandLine -and ($_.CommandLine.Contains("$folder\Program\Alice") -or $_.CommandLine.Contains("$folder\Program\Ask-AI.ps1"))) -or ($_.Name -eq 'node.exe' -and $_.ExecutablePath -eq "$folder\Phone app\node.exe")
 } | ForEach-Object { $id = $_.ProcessId; Invoke-Step "Closing Alice ($id)" { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 500 } }
 
 # Shortcuts, but only those that point at this Alice.

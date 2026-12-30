@@ -13,4 +13,4 @@ Java Native Access, JNA (inside Alice.apk)
     https://github.com/java-native-access/jna - used under the Apache License 2.0
 
 Alice talks to these services with your own keys. Their own terms and prices apply:
-    Claude by Anthropic, and ElevenLabs if you connect it.
+    Claude by Anthropic, Gemini by Google or GPT by OpenAI, whichever you choose, and ElevenLabs if you connect it.
