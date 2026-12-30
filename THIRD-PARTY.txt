@@ -1,0 +1,16 @@
+PARTS MADE BY OTHERS
+====================
+
+These come with the release zip. They belong to their makers and have their own licences.
+
+Node.js (Phone app\node.exe)
+    https://nodejs.org - its licence is in Phone app\node-LICENSE.txt
+
+Vosk speech recognition (inside Alice.apk) and its small English model (Phone app\speech.zip)
+    https://alphacephei.com/vosk - Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+Java Native Access, JNA (inside Alice.apk)
+    https://github.com/java-native-access/jna - used under the Apache License 2.0
+
+Alice talks to these services with your own keys. Their own terms and prices apply:
+    Claude by Anthropic, and ElevenLabs if you connect it.

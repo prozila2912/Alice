@@ -1,0 +1,30 @@
+ALICE
+=====
+
+To install: double-click "Install Alice".
+To start her: open Alice in the Start menu, then say "Hey Alice".
+Settings and chats: open Alice Dashboard in the Start menu.
+To remove her: open Uninstall Alice in the Start menu.
+
+You need your own Claude API key. For nicer voices you can add your own ElevenLabs API key
+in the dashboard, under Settings, Online voices.
+
+After installing, this is what the folders hold:
+
+Settings and chats
+    Your choices and saved chats. You can add a file called about.txt here with a few
+    lines about yourself, and Alice will know them.
+
+Buttons
+    Shortcuts for Talk, Stop, Mic and Quit, for example for a macro pad.
+
+Phone app
+    Alice.apk is the app for an Android phone. The other files are the PC's side of the Wi-Fi link.
+
+Keys - private
+    Your Claude and ElevenLabs keys and your phone code, encrypted. Never send these to anybody.
+
+Program, Pictures, Working files
+    Alice herself. Nothing to change here.
+
+Please don't move or rename the folder after installing, or the shortcuts stop working.
