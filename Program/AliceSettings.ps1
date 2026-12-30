@@ -84,8 +84,7 @@ $settingsXaml = @'
     </DockPanel>
     <StackPanel Grid.Row="1">
       <RadioButton x:Name="GoVoice" GroupName="Go" Tag="&#xE767;" Content="Voice"/>
-      <RadioButton x:Name="GoClaude" GroupName="Go" Tag="&#xE8D7;" Content="Claude"/>
-      <RadioButton x:Name="GoCloud" GroupName="Go" Tag="&#xE774;" Content="Online voices"/>
+      <RadioButton x:Name="GoKeys" GroupName="Go" Tag="&#xE8D7;" Content="API keys"/>
       <RadioButton x:Name="GoHearing" GroupName="Go" Tag="&#xE720;" Content="Hearing"/>
       <RadioButton x:Name="GoChats" GroupName="Go" Tag="&#xE8BD;" Content="Chats"/>
       <RadioButton x:Name="GoPhone" GroupName="Go" Tag="&#xE8EA;" Content="Phone"/>
@@ -98,7 +97,7 @@ $settingsXaml = @'
           <WrapPanel Margin="0,12,0,0"><Button x:Name="PickClaude" Content="Friendly"/><Button x:Name="PickButler" Content="British butler (Jarvis style)"/></WrapPanel>
         </StackPanel></Border>
         <Border Style="{StaticResource Box}"><StackPanel>
-          <DockPanel><Button x:Name="Try" DockPanel.Dock="Right" Content="Hear it" Margin="16,0,0,0" VerticalAlignment="Top"/><StackPanel><TextBlock Style="{StaticResource Name}" Text="Her voice"/><TextBlock x:Name="TryState" Style="{StaticResource Note}" Text="Connect Online voices to get more of them."/></StackPanel></DockPanel>
+          <DockPanel><Button x:Name="Try" DockPanel.Dock="Right" Content="Hear it" Margin="16,0,0,0" VerticalAlignment="Top"/><StackPanel><TextBlock Style="{StaticResource Name}" Text="Her voice"/><TextBlock x:Name="TryState" Style="{StaticResource Note}" Text="Add an ElevenLabs key under API keys to get more of them."/></StackPanel></DockPanel>
           <ComboBox x:Name="Voice" AutomationProperties.Name="Her voice"/>
           <Grid Margin="0,18,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions>
             <StackPanel><TextBlock x:Name="RateLabel" Style="{StaticResource Name}"/><Slider x:Name="Rate" AutomationProperties.Name="Speed" Minimum="0.7" Maximum="1.6" SmallChange="0.05" LargeChange="0.1" TickFrequency="0.05" IsSnapToTickEnabled="True"/></StackPanel>
@@ -112,25 +111,20 @@ $settingsXaml = @'
         </Grid></Border>
       </StackPanel>
 
-      <StackPanel x:Name="InClaude" Visibility="Collapsed">
-        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="Claude"/><TextBlock x:Name="ClaudeState" Style="{StaticResource State}" Margin="0,6,0,0"/>
-          <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="Alice thinks with Claude, using your own key. You pay Anthropic for what you use. What you ask goes there together with the names of your apps, your sound outputs and the song that is playing."/></StackPanel></Border>
-        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="1. Create a key on the Claude Console website"/><TextBlock Style="{StaticResource Note}" Text="Add a little credit there and set a spending limit, so it can never cost more than you want."/><Button x:Name="ClaudeGet" Content="Open the Claude Console" Margin="0,12,0,0"/></StackPanel></Border>
-        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="2. Paste the key here"/><TextBlock Style="{StaticResource Note}" Text="It is stored encrypted on this PC and only sent to Anthropic."/>
-          <PasswordBox x:Name="ClaudeKey" AutomationProperties.Name="Claude key" Margin="0,12,0,12"/><WrapPanel><Button x:Name="ClaudeSave" Content="Connect"/><Button x:Name="ClaudeForget" Content="Remove the key"/></WrapPanel></StackPanel></Border>
-      </StackPanel>
-
-      <StackPanel x:Name="InCloud" Visibility="Collapsed">
-        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="ElevenLabs"/><TextBlock x:Name="CloudState" Style="{StaticResource State}" Margin="0,6,0,0"/>
-          <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="More natural voices from the internet, with a free monthly allowance. While you use one, the text Alice says out loud is sent to ElevenLabs. If the allowance runs out, she goes back to a Windows voice."/></StackPanel></Border>
-        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="1. Make a free account and create an API key"/><Button x:Name="GetKey" Content="Open the ElevenLabs website" Margin="0,12,0,0"/></StackPanel></Border>
-        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="2. Paste the key here"/><TextBlock Style="{StaticResource Note}" Text="It is stored encrypted on this PC."/>
-          <PasswordBox x:Name="Key" AutomationProperties.Name="ElevenLabs key" Margin="0,12,0,12"/><WrapPanel><Button x:Name="Connect" Content="Connect"/><Button x:Name="Forget" Content="Remove the key"/></WrapPanel></StackPanel></Border>
+      <StackPanel x:Name="InKeys" Visibility="Collapsed">
+        <Border Style="{StaticResource Box}"><StackPanel><DockPanel><ComboBox x:Name="Brain" DockPanel.Dock="Right" Width="170" Margin="16,0,0,0" AutomationProperties.Name="Who she thinks with"/><TextBlock Style="{StaticResource Name}" Text="Who she thinks with (key needed)" VerticalAlignment="Center"/></DockPanel><TextBlock x:Name="ClaudeState" Style="{StaticResource State}" Margin="0,6,0,0"/>
+          <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="Your questions go there with your app names, sound outputs and current song."/>
+          <TextBlock x:Name="BrainNote" Style="{StaticResource Note}" Margin="0,10,0,0"/>
+          <PasswordBox x:Name="ClaudeKey" AutomationProperties.Name="Key for who she thinks with" Margin="0,12,0,12"/><WrapPanel><Button x:Name="ClaudeSave" Content="Connect"/><Button x:Name="ClaudeGet" Content="Open their website"/><Button x:Name="ClaudeForget" Content="Remove the key"/></WrapPanel></StackPanel></Border>
+        <Border Style="{StaticResource Box}"><StackPanel><TextBlock Style="{StaticResource Name}" Text="ElevenLabs key (optional)"/><TextBlock x:Name="CloudState" Style="{StaticResource State}" Margin="0,6,0,0"/>
+          <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="More natural voices, with a free monthly allowance. What Alice says out loud is then sent to ElevenLabs."/>
+          <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="Make a free account, create an API key and paste it here. It is stored encrypted on this PC and only sent to ElevenLabs."/>
+          <PasswordBox x:Name="Key" AutomationProperties.Name="ElevenLabs key" Margin="0,12,0,12"/><WrapPanel><Button x:Name="Connect" Content="Connect"/><Button x:Name="GetKey" Content="Open the ElevenLabs website"/><Button x:Name="Forget" Content="Remove the key"/></WrapPanel></StackPanel></Border>
       </StackPanel>
 
       <StackPanel x:Name="InHearing" Visibility="Collapsed">
         <Border Style="{StaticResource Box}"><DockPanel><Button x:Name="OpenSound" DockPanel.Dock="Right" Content="Sound settings" Margin="16,0,0,0" VerticalAlignment="Center"/><StackPanel><TextBlock Style="{StaticResource Name}" Text="Microphone"/><TextBlock x:Name="Mic" Style="{StaticResource State}" Margin="0,4,0,0"/><TextBlock Style="{StaticResource Note}" Text="She listens to the default microphone in Windows. If that is the wrong one, change it under Input, then restart Alice."/></StackPanel></DockPanel></Border>
-        <Border Style="{StaticResource Box}"><DockPanel><CheckBox x:Name="CloudEar" AutomationProperties.Name="Use ElevenLabs to understand me"/><StackPanel><TextBlock Style="{StaticResource Name}" Text="Use ElevenLabs to understand me (recommended)"/><TextBlock Style="{StaticResource Note}" Text="Your question after 'Hey Alice' is sent to ElevenLabs as a recording and comes back as text. So is anything said in the few seconds she listens after an answer. The key under Online voices must be allowed to use Speech to Text. If that fails, she uses Windows."/></StackPanel></DockPanel></Border>
+        <Border Style="{StaticResource Box}"><DockPanel><CheckBox x:Name="CloudEar" AutomationProperties.Name="Use ElevenLabs to understand me"/><StackPanel><TextBlock Style="{StaticResource Name}" Text="Use ElevenLabs to understand me (recommended)"/><TextBlock Style="{StaticResource Note}" Text="Your question after 'Hey Alice' is sent to ElevenLabs as a recording and comes back as text. So is anything said in the few seconds she listens after an answer. The ElevenLabs key under API keys must be allowed to use Speech to Text. If that fails, she uses Windows."/></StackPanel></DockPanel></Border>
         <Border Style="{StaticResource Box}"><StackPanel><DockPanel><CheckBox x:Name="Better" AutomationProperties.Name="Better Windows hearing as the backup"/><StackPanel><TextBlock Style="{StaticResource Name}" Text="Better Windows hearing as the backup"/><TextBlock x:Name="HearingState" Style="{StaticResource State}" Margin="0,4,0,0"/><TextBlock Style="{StaticResource Note}" Text="Needs 'Online speech recognition' in Windows. While it is on, what you say after 'Hey Alice' can go to Microsoft to be turned into text. Waiting for 'Hey Alice' itself always stays on this PC."/></StackPanel></DockPanel><Button x:Name="OpenSpeech" Content="Open the Windows speech setting" Margin="0,12,0,0"/></StackPanel></Border>
       </StackPanel>
 
@@ -234,19 +228,27 @@ function Start-Try {
     } catch { $set.Try.IsEnabled = $true; Show-Oops "That voice didn't work: $($_.Exception.Message)" }
 }
 
-# ---- The Claude key ----
-$claudeKeyFile = Join-Path $keyFolder 'claude.key'
+# ---- Who she thinks with, and the key for it ----
+$brainFile = Join-Path $dataFolder 'brain.txt'
+$brains = [ordered]@{
+    claude = @{ name = 'Claude'; site = 'https://platform.claude.com/settings/keys'; note = 'You pay Anthropic for what you use. Create a key on their website, with a little credit and a spending limit, then paste it here. It is stored encrypted on this PC and only sent to Anthropic.' }
+    gemini = @{ name = 'Gemini'; site = 'https://aistudio.google.com/apikey'; note = 'Create a key on Google''s website and paste it here. It is stored encrypted on this PC and only sent to Google. Google''s terms ask you to be 18 or older, and it may use what you ask on the free plan. She can''t look things up online with Gemini.' }
+    gpt    = @{ name = 'GPT'; site = 'https://platform.openai.com/settings/organization/api-keys'; note = 'You pay OpenAI for what you use. Create a key on their website, with a little credit and a spending limit, then paste it here. It is stored encrypted on this PC and only sent to OpenAI.' }
+}
+function Get-Brain { try { $b = [IO.File]::ReadAllText($brainFile).Trim(); if ($brains.Contains($b)) { return $b } } catch { }; return 'claude' }
+function Get-BrainKey { return (Join-Path $keyFolder "$(Get-Brain).key") }
 function Start-ClaudeCheck {
-    $conf.check = $null; $has = [IO.File]::Exists($claudeKeyFile); $set.ClaudeForget.IsEnabled = $has
-    if (-not $has) { $set.ClaudeState.Text = 'No key yet. Alice needs one to answer you.'; return }
+    $b = $brains[(Get-Brain)]; $set.BrainNote.Text = $b.note; $set.ClaudeGet.Content = "Open the $($b.name) website"
+    $conf.check = $null; $has = [IO.File]::Exists((Get-BrainKey)); $set.ClaudeForget.IsEnabled = $has
+    if (-not $has) { $set.ClaudeState.Text = "No $($b.name) key yet. Alice needs one to answer you."; return }
     $set.ClaudeState.Text = 'Checking your key...'
-    $info = New-Object System.Diagnostics.ProcessStartInfo "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $PSScriptRoot 'Ask-Claude.ps1')`" -Check"
+    $info = New-Object System.Diagnostics.ProcessStartInfo "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $PSScriptRoot 'Ask-AI.ps1')`" -Check"
     $info.UseShellExecute = $false; $info.CreateNoWindow = $true; $info.RedirectStandardError = $true; $info.StandardErrorEncoding = [Text.Encoding]::UTF8
     $conf.check = [System.Diagnostics.Process]::Start($info); $conf.checkText = $conf.check.StandardError.ReadToEndAsync()
 }
 function Show-ClaudeCheck {
     if (-not $conf.check -or -not $conf.check.HasExited -or -not $conf.checkText.IsCompleted) { return }
-    $set.ClaudeState.Text = if ($conf.check.ExitCode -eq 0) { 'Connected. Your key works.' } else { $conf.checkText.Result.Trim() }; $conf.check = $null
+    $set.ClaudeState.Text = if ($conf.check.ExitCode -eq 0) { "Connected. Your $($brains[(Get-Brain)].name) key works." } else { $conf.checkText.Result.Trim() }; $conf.check = $null
 }
 
 # ---- The phone ----
@@ -294,9 +296,9 @@ function Show-Count { $n = @(Get-Chats).Count; $set.ChatCount.Text = if ($n) { "
 # ---- The page ----
 function Show-SettingsPage([string]$name) {
     if ($name -ne 'Phone') { Show-Code '' }
-    $conf.page = $name; foreach ($n in 'Voice', 'Claude', 'Cloud', 'Hearing', 'Chats', 'Phone') { $set["In$n"].Visibility = if ($n -eq $name) { 'Visible' } else { 'Collapsed' } }
+    $conf.page = $name; foreach ($n in 'Voice', 'Keys', 'Hearing', 'Chats', 'Phone') { $set["In$n"].Visibility = if ($n -eq $name) { 'Visible' } else { 'Collapsed' } }
     $set.Scroll.ScrollToTop(); $conf.tick = [datetime]::MinValue
-    if ($name -eq 'Chats') { Show-Count }; if ($name -eq 'Claude') { Start-ClaudeCheck }; if ($name -eq 'Phone') { $conf.wall = Test-Wall }
+    if ($name -eq 'Chats') { Show-Count }; if ($name -eq 'Keys') { Start-ClaudeCheck }; if ($name -eq 'Phone') { $conf.wall = Test-Wall }
 }
 # Called by the dashboard's clock while the page is open.
 function Update-Settings {
@@ -313,7 +315,7 @@ function Update-Settings {
 }
 function Open-Settings([string]$name) {
     if (-not $conf.ready) { Initialize-Settings }
-    if ($name -notin 'Voice', 'Claude', 'Cloud', 'Hearing', 'Chats', 'Phone') { $name = 'Voice' }
+    if ($name -notin 'Voice', 'Keys', 'Hearing', 'Chats', 'Phone') { $name = 'Voice' }
     Read-Settings; Start-CloudVoices
     try { $conf.mic = $asTask.MakeGenericMethod([Windows.Devices.Enumeration.DeviceInformation]).Invoke($null, @([Windows.Devices.Enumeration.DeviceInformation]::CreateFromIdAsync([Windows.Media.Devices.MediaDevice]::GetDefaultAudioCaptureId([Windows.Media.Devices.AudioDeviceRole]::Default)))) } catch { $set.Mic.Text = 'No microphone found.' }
     $set.Page.Visibility = 'Visible'; $set["Go$name"].IsChecked = $true; Show-SettingsPage $name; [void]$set["Go$name"].Focus()
@@ -340,7 +342,7 @@ function Initialize-Settings {
     foreach ($name in $conf.list.Keys) { Add-Choice $set.Voice "$name ($($conf.list[$name].about))" $name }
     Add-Choice $set.Style 'Friendly' 'claude'; Add-Choice $set.Style 'British butler: calm, polite, dry humour' 'butler'
 
-    foreach ($n in 'Voice', 'Claude', 'Cloud', 'Hearing', 'Chats', 'Phone') { $set["Go$n"].add_Checked({ Show-SettingsPage ($this.Name.Substring(2)) }) }
+    foreach ($n in 'Voice', 'Keys', 'Hearing', 'Chats', 'Phone') { $set["Go$n"].add_Checked({ Show-SettingsPage ($this.Name.Substring(2)) }) }
     $set.Back.add_Click({ Close-Settings })
     $set.Voice.add_SelectionChanged({ Save-Settings }); $set.Style.add_SelectionChanged({ Save-Settings }); $set.Rate.add_ValueChanged({ Save-Settings }); $set.Pitch.add_ValueChanged({ Save-Settings }); $set.CallMe.add_TextChanged({ Save-Settings })
     $set.Better.add_Click({ Save-Settings; Show-Hearing }); $set.CloudEar.add_Click({ Save-Settings }); $set.Keep.add_Click({ Save-Settings }); $set.Try.add_Click({ Start-Try })
@@ -349,9 +351,11 @@ function Initialize-Settings {
     $set.OpenSpeech.add_Click({ Start-Process 'ms-settings:privacy-speech' }); $set.OpenSound.add_Click({ Start-Process 'ms-settings:sound' })
     $set.See.add_Click({ Close-Settings; Open-Chats })
     $set.Clear.add_Click({ if ([System.Windows.MessageBox]::Show($win, 'Delete all chats saved on this PC? This cannot be undone.', 'Alice', 'YesNo', 'Warning') -eq 'Yes') { [IO.File]::Delete($chatFile); Show-Count } })
-    $set.ClaudeGet.add_Click({ Start-Process 'https://platform.claude.com/settings/keys' })
-    $set.ClaudeSave.add_Click({ $key = $set.ClaudeKey.Password.Trim(); $set.ClaudeKey.Clear(); if ($key) { [IO.File]::WriteAllText($claudeKeyFile, (ConvertFrom-SecureString (ConvertTo-SecureString $key -AsPlainText -Force))); $key = $null; Start-ClaudeCheck } })
-    $set.ClaudeForget.add_Click({ [IO.File]::Delete($claudeKeyFile); Start-ClaudeCheck })
+    foreach ($b in $brains.Keys) { Add-Choice $set.Brain $brains[$b].name $b }; [void](Select-Choice $set.Brain (Get-Brain))
+    $set.Brain.add_SelectionChanged({ $set.ClaudeKey.Clear(); [IO.File]::WriteAllText($brainFile, $set.Brain.SelectedItem.Tag); Start-ClaudeCheck })
+    $set.ClaudeGet.add_Click({ Start-Process $brains[(Get-Brain)].site })
+    $set.ClaudeSave.add_Click({ $key = $set.ClaudeKey.Password.Trim(); $set.ClaudeKey.Clear(); if ($key) { [IO.File]::WriteAllText((Get-BrainKey), (ConvertFrom-SecureString (ConvertTo-SecureString $key -AsPlainText -Force))); $key = $null; Start-ClaudeCheck } })
+    $set.ClaudeForget.add_Click({ [IO.File]::Delete((Get-BrainKey)); Start-ClaudeCheck })
     $set.GetKey.add_Click({ Start-Process 'https://elevenlabs.io/app/developers/api-keys' })
     $set.Connect.add_Click({ $key = $set.Key.Password.Trim(); $set.Key.Clear(); if ($key) { [IO.File]::WriteAllText($cloudKeyFile, (ConvertFrom-SecureString (ConvertTo-SecureString $key -AsPlainText -Force))); Start-CloudVoices } })
     $set.Forget.add_Click({ [IO.File]::Delete($cloudKeyFile); Start-CloudVoices; Save-Settings })
