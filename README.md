@@ -18,6 +18,7 @@ A voice assistant for Windows. Say **"Hey Alice"**, ask something, and she answe
 - **Apps:** open and close them, bring one to the front, keep it on top, move it to another monitor
 - **Web:** open sites, search Google or YouTube, go to a tab you already have open in Firefox
 - **Music and sound:** play, pause, skip, volume, switch between headphones and speakers
+- **Timers and reminders:** "set a timer for 10 minutes", "remind me tomorrow at 5 to call my mum". She speaks up when they're due, even with her microphone off, as long as she is running
 - **Discord:** open a friend's chat and type your message, or change your own status. She never presses send
 - **Dashboard** with your chats and all settings. Press F11 for full screen
 - **Android app** that talks to your PC over your home Wi-Fi
