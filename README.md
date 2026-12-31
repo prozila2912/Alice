@@ -6,6 +6,8 @@ A voice assistant for Windows. Say **"Hey Alice"**, ask something, and she answe
 
 **Website:** [prozila2912.github.io/Alice](https://prozila2912.github.io/Alice/), with the story of how and why she was made.
 
+**Discord:** [join the Ask Alice server](https://discord.gg/mvUDVnEuMp) for help, ideas and news.
+
 ![The dashboard](docs/dashboard.png)
 
 > This is a hobby project. It is not made, checked or supported by Anthropic, Google, OpenAI, ElevenLabs, Discord or Microsoft.
@@ -144,7 +146,7 @@ Choose **Uninstall Alice** in the Start menu. Then delete your keys on the websi
 
 ## Questions or problems
 
-Open an [issue](../../issues), write to ask.alice.app.help@gmail.com, or message **askaliceai** on Discord. Never send your keys.
+Open an [issue](../../issues), write to ask.alice.app.help@gmail.com, or ask in the [Ask Alice Discord server](https://discord.gg/mvUDVnEuMp). Never send your keys.
 
 ## For developers
 
