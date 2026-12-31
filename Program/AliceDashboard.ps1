@@ -42,6 +42,10 @@ if (-not $Picture -and -not $mutex.WaitOne(0)) { if ($Settings) { [IO.File]::Wri
         <TextBlock x:Name="RamText"/><ProgressBar x:Name="Ram"/>
         <TextBlock x:Name="DiskText"/><ProgressBar x:Name="Disk"/>
       </StackPanel></Border>
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Style="{StaticResource Head}" Text="TIMERS AND REMINDERS"/>
+        <TextBlock x:Name="Remind" TextWrapping="Wrap" MaxHeight="190" TextTrimming="CharacterEllipsis"/>
+      </StackPanel></Border>
     </StackPanel>
     <Viewbox Grid.Column="1" Margin="18,0" MaxWidth="460">
       <Grid Width="300" Height="300">
@@ -108,7 +112,7 @@ if (-not $Picture -and -not $mutex.WaitOne(0)) { if ($Settings) { [IO.File]::Wri
 </Window>
 '@
 $win = [System.Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
-$ui = @{}; foreach ($name in 'Clock', 'Day', 'CpuText', 'Cpu', 'RamText', 'Ram', 'DiskText', 'Disk', 'Glow', 'Ring1', 'Ring2', 'Ring3', 'Status', 'Song', 'Artist', 'Prev', 'Play', 'Next', 'Heard', 'Answer', 'Talk', 'Stop', 'Mic', 'Settings', 'OldChats', 'ChatPage', 'ChatBack', 'ChatDelete', 'FindHint', 'FindBox', 'ChatNone', 'ChatList', 'ChatText', 'SayRow', 'SayTalk', 'SaySend', 'SayHint', 'SayBox') { $ui[$name] = $win.FindName($name) }
+$ui = @{}; foreach ($name in 'Clock', 'Day', 'CpuText', 'Cpu', 'RamText', 'Ram', 'DiskText', 'Disk', 'Glow', 'Ring1', 'Ring2', 'Ring3', 'Status', 'Song', 'Artist', 'Prev', 'Play', 'Next', 'Heard', 'Answer', 'Remind', 'Talk', 'Stop', 'Mic', 'Settings', 'OldChats', 'ChatPage', 'ChatBack', 'ChatDelete', 'FindHint', 'FindBox', 'ChatNone', 'ChatList', 'ChatText', 'SayRow', 'SayTalk', 'SaySend', 'SayHint', 'SayBox') { $ui[$name] = $win.FindName($name) }
 $icon = Join-Path $pictureFolder 'Alice.ico'; if (Test-Path -LiteralPath $icon) { $win.Icon = [System.Windows.Media.Imaging.BitmapFrame]::Create([Uri]$icon, 'None', 'OnLoad') }
 $spin = foreach ($name in 'Ring1', 'Ring2', 'Ring3') { $r = New-Object System.Windows.Media.RotateTransform; $ui[$name].RenderTransform = $r; $r }
 $glowScale = New-Object System.Windows.Media.ScaleTransform 1, 1; $ui.Glow.RenderTransform = $glowScale
@@ -162,13 +166,29 @@ function Update-Status {
         $ui.Mic.Content = if ($now.paused) { 'Microphone on' } else { 'Microphone off' }
     } catch { }   # half-written: read again next time
 }
+# What Alice.ps1 keeps in reminders.json. Only shown here; she sets, rings and cancels them.
+$remindFile = Join-Path $dataFolder 'reminders.json'; $S.remindTime = [datetime]::MinValue; $S.reminders = @(); $S.remindSecond = -1
+function Update-Remind {
+    $now = Get-Date; if ($now.Second -eq $S.remindSecond) { return }; $S.remindSecond = $now.Second
+    $time = [IO.File]::GetLastWriteTimeUtc($remindFile)
+    if ($time -ne $S.remindTime) {
+        $list = if ([IO.File]::Exists($remindFile)) { [IO.File]::ReadAllText($remindFile) | ConvertFrom-Json }
+        $S.reminders = @(foreach ($r in $list) { @{ timer = $r.kind -eq 'timer'; text = [string]$r.text; at = [datetime]::ParseExact($r.at, 'yyyy-MM-ddTHH:mm:ss', [cultureinfo]::InvariantCulture) } }); $S.remindTime = $time
+    }
+    $lines = @(foreach ($r in ($S.reminders | Select-Object -First 5)) {
+        if ($r.timer) { $left = $r.at - $now; if ($left.Ticks -lt 0) { $left = [timespan]::Zero }; "$(if ($left.TotalHours -ge 1) { "$([math]::Floor($left.TotalHours)):" })$($left.ToString('mm\:ss'))  $(if ($r.text) { $r.text } else { 'Timer' })" }
+        else { "$(if ($r.at.Date -eq $now.Date) { $r.at.ToString('HH:mm') } else { $r.at.ToString('ddd d MMM HH:mm', [cultureinfo]'en-GB') })  $($r.text)" }
+    })
+    if ($S.reminders.Count -gt 5) { $lines += "and $($S.reminders.Count - 5) more" }
+    $ui.Remind.Text = if ($lines.Count) { $lines -join "`n" } else { 'None. Try "Hey Alice, set a timer for 10 minutes".' }
+}
 function Update-Look {
     $now = Get-Date; $step = [math]::Min(0.2, ($now - $S.last).TotalSeconds); $S.last = $now
-    $S.angle += $step * $(switch ($S.mode) { 'thinking' { 150 } 'speaking' { 60 } 'listening' { 40 } 'offline' { 3 } 'paused' { 5 } default { 14 } })
+    $S.angle += $step * $(switch ($S.mode) { 'thinking' { 150 } 'speaking' { 60 } 'reminding' { 60 } 'listening' { 40 } 'offline' { 3 } 'paused' { 5 } default { 14 } })
     $spin[0].Angle = $S.angle * 0.35; $spin[1].Angle = -$S.angle; $spin[2].Angle = $S.angle * 0.7
-    $t = $now.TimeOfDay.TotalSeconds; $k = if ($S.mode -eq 'speaking') { 0.3 * (0.5 + 0.5 * [math]::Sin($t * 9) * [math]::Cos($t * 3.7)) } else { 0.1 * (0.5 + 0.5 * [math]::Sin($t * 2.2)) }
+    $t = $now.TimeOfDay.TotalSeconds; $k = if ($S.mode -in 'speaking', 'reminding') { 0.3 * (0.5 + 0.5 * [math]::Sin($t * 9) * [math]::Cos($t * 3.7)) } else { 0.1 * (0.5 + 0.5 * [math]::Sin($t * 2.2)) }
     $glowScale.ScaleX = $glowScale.ScaleY = 1 + $k
-    $ui.Status.Text = switch ($S.mode) { 'offline' { 'OFFLINE' } 'paused' { 'MICROPHONE OFF' } 'greeting' { 'ONLINE' } 'listening' { 'LISTENING' } 'thinking' { 'THINKING' } 'speaking' { 'SPEAKING' } default { 'STANDING BY' } }
+    $ui.Status.Text = switch ($S.mode) { 'offline' { 'OFFLINE' } 'paused' { 'MICROPHONE OFF' } 'greeting' { 'ONLINE' } 'listening' { 'LISTENING' } 'thinking' { 'THINKING' } 'speaking' { 'SPEAKING' } 'reminding' { 'REMINDER' } default { 'STANDING BY' } }
 }
 # ---- Previous chats: what the pop-up and the phone asked, as Alice.ps1 keeps it in chats.txt ----
 $chatFile = Join-Path $dataFolder 'chats.txt'
@@ -333,7 +353,7 @@ $ui.Stop.add_Click({ Send-Signal 'stop' }); $ui.Mic.add_Click({ Send-Signal 'mic
 $ui.Prev.add_Click({ Invoke-Music 'prev' }); $ui.Play.add_Click({ Invoke-Music 'play' }); $ui.Next.add_Click({ Invoke-Music 'next' })
 
 $timer = New-Object System.Windows.Threading.DispatcherTimer; $timer.Interval = [TimeSpan]::FromMilliseconds(40)
-$timer.add_Tick({ try { if (((Get-Date) - $S.slow).TotalSeconds -ge 2) { $S.slow = Get-Date; Update-Slow }; Update-Status; Update-Look; Update-Chat; Update-Settings; Show-Asked } catch { $S.problem = $_.Exception.Message } })
+$timer.add_Tick({ try { if (((Get-Date) - $S.slow).TotalSeconds -ge 2) { $S.slow = Get-Date; Update-Slow }; Update-Status; Update-Remind; Update-Look; Update-Chat; Update-Settings; Show-Asked } catch { $S.problem = $_.Exception.Message } })
 if ($Picture) {
     $win.WindowStartupLocation = 'Manual'; $win.Left = $Left; if ($Full) { $win.Top = 100 }; $win.ShowActivated = $false; $win.ShowInTaskbar = $false; $win.Show(); $timer.Start()
     $press = { param($key) $e = New-Object System.Windows.Input.KeyEventArgs ([System.Windows.Input.Keyboard]::PrimaryDevice), ([System.Windows.PresentationSource]::FromVisual($win)), 0, ([System.Windows.Input.Key]$key); $e.RoutedEvent = [System.Windows.Input.Keyboard]::PreviewKeyDownEvent; $win.RaiseEvent($e); $win.UpdateLayout(); "$key -> full: $($S.full), $($win.WindowState), $($win.WindowStyle), $([int]$win.ActualWidth) x $([int]$win.ActualHeight), zoom $([math]::Round($zoom.ScaleX, 2))" }
